@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dyslexia Experience: Blue Overlay Simulation</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: '#1f2a52',
+                        teal: '#00bec7',
+                        lightCyan: '#d2f0f0',
+                        grey: '#8fa1a6',
+                        medTeal: '#aed9d9',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #1f2a52; /* Brand Navy */
+        }
+        
+        /* Hide the default range slider track and thumb, keep it functional */
+        input[type=range] {
+            -webkit-appearance: none;
+            width: 100%;
+            background: transparent;
+        }
+        input[type=range]:focus {
+            outline: none;
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 100%;
+            width: 40px;
+            cursor: ew-resize;
+            margin-top: 0px;
+        }
+        input[type=range]::-moz-range-thumb {
+            height: 100%;
+            width: 40px;
+            cursor: ew-resize;
+            border: none;
+            background: transparent;
+        }
+
+        /* Initial hint animation for the slider handle */
+        @keyframes hintSlide {
+            0%, 100% { transform: translateX(-50%); }
+            20% { transform: translateX(calc(-50% + 15px)); }
+            40% { transform: translateX(calc(-50% - 15px)); }
+            60% { transform: translateX(calc(-50% + 10px)); }
+            80% { transform: translateX(calc(-50% - 10px)); }
+        }
+        .animate-hint {
+            animation: hintSlide 2.5s ease-in-out 1s 1;
+        }
+
+        /* Prevent text wrapping discrepancies between layers */
+        .transcript-line {
+            white-space: nowrap;
+        }
+    </style>
+</head>
+<body class="min-h-screen text-slate-800 flex items-center justify-center p-2 md:p-4">
+
+    <main class="max-w-4xl w-full bg-white rounded-2xl shadow-2xl overflow-hidden flex flex-col">
+        
+        <!-- Header Section -->
+        <header class="bg-navy text-white p-4 md:p-6 text-center relative">
+            <div class="absolute inset-0 opacity-10 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGNpcmNsZSBjeD0iMiIgY3k9IjIiIHI9IjIiIGZpbGw9IiNmZmYiLz48L3N2Zz4=')]"></div>
+            <h1 class="text-2xl md:text-3xl font-bold mb-2 relative z-10">Understanding Dyslexia</h1>
+            <p class="text-medTeal text-xs md:text-sm max-w-2xl mx-auto relative z-10 leading-relaxed">
+                Many individuals with dyslexia experience letters or words appearing backwards, jumbled, or moving on the page. 
+                A common accommodation is using coloured overlays, like blue paper, which can help stabilise visual processing.
+            </p>
+        </header>
+
+        <section class="p-4 md:p-6 bg-slate-50 flex flex-col items-center">
+            
+            <div class="w-full flex justify-between items-center mb-3 px-2">
+                <span class="text-xs md:text-sm font-semibold text-grey uppercase tracking-wider flex items-center gap-2">
+                    <svg class="w-4 h-4 md:w-5 md:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
+                    Simulation View
+                </span>
+                <span class="text-xs md:text-sm font-medium text-teal animate-pulse bg-lightCyan px-3 py-1 rounded-full">
+                    Slide to apply blue overlay &rarr;
+                </span>
+            </div>
+
+            <!-- The Interactive Screen Area -->
+            <div class="relative w-full max-w-3xl border-2 border-medTeal rounded-xl overflow-hidden bg-white shadow-inner h-[420px] md:h-[440px]">
+                
+                <!-- Base Layer: Dyslexic View -->
+                <div class="absolute inset-0 p-4 md:p-6 overflow-x-auto overflow-y-hidden" aria-hidden="true">
+                    <div class="min-w-[500px]">
+                        <h2 class="text-lg md:text-xl font-bold text-navy mb-4 border-b-2 border-medTeal pb-2">Ɔuƨtomɘɿ Ƨɘɿvicɘ Tɿanƨcɿiqt</h2>
+                        
+                        <div class="space-y-4 text-sm md:text-base text-slate-700 font-medium tracking-wide">
+                            <p class="transcript-line">
+                                <span class="font-bold text-navy">Agnte:</span> Hɘllo, tihs is Ɔuƨtomɘɿ Ƨuqqoɿt.<br>
+                                How cna I helq you toady?
+                            </p>
+                            
+                            <p class="transcript-line">
+                                <span class="font-bold text-navy">Ɔuƨtomɘɿ:</span> I ma claling decuase teh laqtoq<br>
+                                I orbered arivred wtih a lagre sractch.<br>
+                                Teh sreecn si bamaged.
+                            </p>
+                            
+                            <p class="transcript-line">
+                                <span class="font-bold text-navy">Agnte:</span> I ma os srory ot haer taht.<br>
+                                We ceratinly wnat ot fix taht fro you.<br>
+                                bo you haev teh orber numder?
+                            </p>
+                            
+                            <p class="transcript-line">
+                                <span class="font-bold text-navy">Ɔuƨtomɘɿ:</span> No, I haev byslexia adn ti's harb<br>
+                                ot raed teh orber numder. I nede a<br>
+                                reqalcement urgnetly sa I ues it fro wrok.
+                            </p>
+                            
+                            <p class="transcript-line">
+                                <span class="font-bold text-navy">Agnte:</span> Tnahk you. I haev qrocessed a nwe orber.<br>
+                                You wlil recivee a hsiqqing ladel srotly<br>
+                                fro teh bamaged itme.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Overlay Layer: Corrected View (Clipped by JS) -->
+                <div id="corrected-layer" class="absolute inset-0 p-4 md:p-6 bg-lightCyan overflow-x-auto overflow-y-hidden" style="clip-path: polygon(0 0, 15% 0, 15% 100%, 0 100%);">
+                    <div class="min-w-[500px]">
+                        <h2 class="text-lg md:text-xl font-bold text-navy mb-4 border-b-2 border-teal pb-2">Customer Service Transcript</h2>
+                        
+                        <div class="space-y-4 text-sm md:text-base text-slate-800 font-medium tracking-wide">
+                            <p class="transcript-line">
+                                <span class="font-bold text-navy">Agent:</span> Hello, this is Customer Support.<br>
+                                How can I help you today?
+                            </p>
+                            
+                            <p class="transcript-line">
+                                <span class="font-bold text-navy">Customer:</span> I am calling because the laptop<br>
+                                I ordered arrived with a large scratch.<br>
+                                The screen is damaged.
+                            </p>
+                            
+                            <p class="transcript-line">
+                                <span class="font-bold text-navy">Agent:</span> I am so sorry to hear that.<br>
+                                We certainly want to fix that for you.<br>
+                                Do you have the order number?
+                            </p>
+                            
+                            <p class="transcript-line">
+                                <span class="font-bold text-navy">Customer:</span> No, I have dyslexia and it's hard<br>
+                                to read the order number. I need a<br>
+                                replacement urgently as I use it for work.
+                            </p>
+                            
+                            <p class="transcript-line">
+                                <span class="font-bold text-navy">Agent:</span> Thank you. I have processed a new order.<br>
+                                You will receive a shipping label shortly<br>
+                                for the damaged item.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Visual Slider Handle -->
+                <div id="slider-handle" class="absolute top-0 bottom-0 w-1 bg-teal shadow-[0_0_15px_rgba(0,190,199,0.5)] z-10 pointer-events-none animate-hint" style="left: 15%;">
+                    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-10 h-14 bg-navy rounded-full flex items-center justify-center shadow-lg border-2 border-teal">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M8 9l-4 4 4 4m8-8l4 4-4 4"></path>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- Functional Invisible Slider -->
+                <input type="range" id="reveal-slider" min="0" max="100" value="15" class="absolute inset-0 w-full h-full opacity-0 z-20 cursor-ew-resize" aria-label="Slide to reveal corrected text with blue overlay">
+                
+            </div>
+        </section>
+
+        <!-- Footer Information -->
+        <footer class="bg-white border-t border-medTeal p-4 md:p-5 text-center">
+            <p class="text-grey text-xs md:text-sm">
+                This is a simulation created to foster empathy and understanding. Dyslexia affects everyone differently, and while colored overlays help many, they are one of many management strategies.
+            </p>
+        </footer>
+
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const slider = document.getElementById('reveal-slider');
+            const overlay = document.getElementById('corrected-layer');
+            const handle = document.getElementById('slider-handle');
+
+            // Function to update the UI based on slider value
+            const updateReveal = (value) => {
+                // Update the clip-path of the top (corrected) layer to reveal it
+                overlay.style.clipPath = `polygon(0 0, ${value}% 0, ${value}% 100%, 0 100%)`;
+                // Move the visual handle
+                handle.style.left = `${value}%`;
+            };
+
+            // Listen for user interaction
+            slider.addEventListener('input', (e) => {
+                // Remove the CSS animation class as soon as the user interacts
+                handle.classList.remove('animate-hint');
+                updateReveal(e.target.value);
+            });
+
+            // Initialize position
+            updateReveal(slider.value);
+        });
+    </script>
+</body>
+</html>
